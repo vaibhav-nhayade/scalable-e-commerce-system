@@ -6,6 +6,11 @@ from fastapi import FastAPI
 from api.app.routes.health import router as health_router
 
 
+
+from api.app.routes.recommendations import (
+    router as recommendations_router,
+)
+
 # --------------------------------------------------
 # APPLICATION CONFIGURATION
 # --------------------------------------------------
@@ -26,6 +31,7 @@ app = FastAPI(
 
 app.include_router(health_router)
 
+app.include_router(recommendations_router)
 
 # --------------------------------------------------
 # ROOT ENDPOINT
