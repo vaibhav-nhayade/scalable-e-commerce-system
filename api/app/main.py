@@ -1,6 +1,9 @@
 
-from fastapi import FastAPI
 from datetime import datetime, timezone
+
+from fastapi import FastAPI
+
+from api.app.routes.health import router as health_router
 
 
 # --------------------------------------------------
@@ -15,6 +18,13 @@ app = FastAPI(
     ),
     version="1.0.0",
 )
+
+
+# --------------------------------------------------
+# APPLICATION ROUTERS
+# --------------------------------------------------
+
+app.include_router(health_router)
 
 
 # --------------------------------------------------
@@ -36,7 +46,7 @@ def root():
 
 
 # --------------------------------------------------
-# HEALTH CHECK ENDPOINT
+# APPLICATION HEALTH CHECK
 # --------------------------------------------------
 
 @app.get("/api/v1/health", tags=["Health"])
