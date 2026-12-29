@@ -5,7 +5,7 @@ from fastapi import FastAPI
 
 from api.app.routes.health import router as health_router
 
-
+from api.app.routes.products import router as products_router
 
 from api.app.routes.recommendations import (
     router as recommendations_router,
@@ -32,6 +32,8 @@ app = FastAPI(
 app.include_router(health_router)
 
 app.include_router(recommendations_router)
+
+app.include_router(products_router)
 
 # --------------------------------------------------
 # ROOT ENDPOINT
