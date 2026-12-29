@@ -7,6 +7,10 @@ from api.app.routes.health import router as health_router
 
 from api.app.routes.products import router as products_router
 
+
+from api.app.core.exceptions import register_exception_handlers
+# register_exception_handlers(app)
+
 from api.app.routes.recommendations import (
     router as recommendations_router,
 )
@@ -23,17 +27,17 @@ app = FastAPI(
     ),
     version="1.0.0",
 )
-
+register_exception_handlers(app)
 
 # --------------------------------------------------
 # APPLICATION ROUTERS
 # --------------------------------------------------
 
 app.include_router(health_router)
-
 app.include_router(recommendations_router)
-
 app.include_router(products_router)
+
+
 
 # --------------------------------------------------
 # ROOT ENDPOINT
