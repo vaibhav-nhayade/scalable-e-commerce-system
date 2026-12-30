@@ -102,66 +102,7 @@ def get_products(
 
 
 # --------------------------------------------------
-# 2. GET PRODUCT BY ID
-# --------------------------------------------------
-
-@router.get("/{product_id}")
-def get_product(
-    product_id: str,
-    db: Session = Depends(get_db),
-):
-    """Retrieve a single product using its product ID."""
-
-    try:
-        result = db.execute(
-            text("""
-                SELECT
-                    p.product_id,
-                    p.product_category_name,
-                    ct.product_category_name_english,
-                    p.product_weight_g,
-                    p.product_length_cm,
-                    p.product_height_cm,
-                    p.product_width_cm,
-                    p.product_name_length,
-                    p.product_description_length,
-                    p.product_photos_qty
-
-                FROM olist.products AS p
-
-                LEFT JOIN olist.category_translation AS ct
-                    ON p.product_category_name =
-                       ct.product_category_name
-
-                WHERE p.product_id = :product_id
-            """),
-            {"product_id": product_id},
-        )
-
-        product = result.mappings().first()
-
-        if product is None:
-            raise HTTPException(
-                status_code=404,
-                detail="Product not found.",
-            )
-
-        return {
-            "product": serialize_products([product])[0]
-        }
-
-    except HTTPException:
-        raise
-
-    except SQLAlchemyError:
-        raise HTTPException(
-            status_code=503,
-            detail="Product database service unavailable.",
-        )
-
-
-# --------------------------------------------------
-# 3. GET PRODUCT CATEGORIES
+# 2. GET PRODUCT CATEGORIES
 # --------------------------------------------------
 
 @router.get("/categories")
@@ -207,7 +148,7 @@ def get_product_categories(
 
 
 # --------------------------------------------------
-# 4. GET PRODUCTS BY CATEGORY
+# 3. GET PRODUCTS BY CATEGORY
 # --------------------------------------------------
 
 @router.get("/category/{category_name}")
@@ -294,6 +235,65 @@ def get_products_by_category(
             "limit": limit,
             "offset": offset,
             "products": products,
+        }
+
+    except HTTPException:
+        raise
+
+    except SQLAlchemyError:
+        raise HTTPException(
+            status_code=503,
+            detail="Product database service unavailable.",
+        )
+
+
+# --------------------------------------------------
+# 4. GET PRODUCT BY ID
+# --------------------------------------------------
+
+@router.get("/{product_id}")
+def get_product(
+    product_id: str,
+    db: Session = Depends(get_db),
+):
+    """Retrieve a single product using its product ID."""
+
+    try:
+        result = db.execute(
+            text("""
+                SELECT
+                    p.product_id,
+                    p.product_category_name,
+                    ct.product_category_name_english,
+                    p.product_weight_g,
+                    p.product_length_cm,
+                    p.product_height_cm,
+                    p.product_width_cm,
+                    p.product_name_length,
+                    p.product_description_length,
+                    p.product_photos_qty
+
+                FROM olist.products AS p
+
+                LEFT JOIN olist.category_translation AS ct
+                    ON p.product_category_name =
+                       ct.product_category_name
+
+                WHERE p.product_id = :product_id
+            """),
+            {"product_id": product_id},
+        )
+
+        product = result.mappings().first()
+
+        if product is None:
+            raise HTTPException(
+                status_code=404,
+                detail="Product not found.",
+            )
+
+        return {
+            "product": serialize_products([product])[0]
         }
 
     except HTTPException:
