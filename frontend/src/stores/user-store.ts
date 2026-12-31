@@ -1,13 +1,10 @@
 ﻿import { create } from "zustand";
+import type { AuthUser } from "@/types/auth";
 
-export interface UserProfile {
-  id: string;
-  name: string;
-  email: string;
-  avatarUrl?: string;
-}
+export type UserProfile = AuthUser;
 
-type AuthenticationStatus =
+export type AuthenticationStatus =
+  | "checking"
   | "unauthenticated"
   | "authenticated";
 
@@ -17,11 +14,12 @@ interface UserState {
 
   setUser: (user: UserProfile) => void;
   clearUser: () => void;
+  setChecking: () => void;
 }
 
 export const useUserStore = create<UserState>()((set) => ({
   user: null,
-  status: "unauthenticated",
+  status: "checking",
 
   setUser: (user) => {
     set({
@@ -34,6 +32,13 @@ export const useUserStore = create<UserState>()((set) => ({
     set({
       user: null,
       status: "unauthenticated",
+    });
+  },
+
+  setChecking: () => {
+    set({
+      user: null,
+      status: "checking",
     });
   },
 }));
