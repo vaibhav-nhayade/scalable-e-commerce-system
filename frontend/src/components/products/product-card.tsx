@@ -1,4 +1,6 @@
 
+import Link from "next/link";
+
 import type { Product } from "@/types/api";
 import { ProductImagePlaceholder } from "./product-image-placeholder";
 
@@ -19,7 +21,11 @@ function formatCategory(product: Product): string {
 }
 
 function formatDimensions(product: Product): string {
-  const { product_length_cm, product_width_cm, product_height_cm } = product;
+  const {
+    product_length_cm,
+    product_width_cm,
+    product_height_cm,
+  } = product;
 
   if (
     product_length_cm == null ||
@@ -42,7 +48,11 @@ function formatWeight(weight: number | null): string {
 
 export function ProductCard({ product }: ProductCardProps) {
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card p-3 transition-shadow duration-200 hover:shadow-md">
+    <Link
+      href={`/products/${product.product_id}`}
+      className="group flex h-full flex-col overflow-hidden rounded-xl border border-border bg-card p-3 transition-shadow duration-200 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      aria-label={`View product ${product.product_id}`}
+    >
       <ProductImagePlaceholder
         category={product.product_category_name_english}
       />
@@ -80,7 +90,11 @@ export function ProductCard({ product }: ProductCardProps) {
             </span>
           </div>
         </div>
+
+        <span className="mt-1 text-sm font-medium text-primary">
+          View product details →
+        </span>
       </div>
-    </article>
+    </Link>
   );
 }
